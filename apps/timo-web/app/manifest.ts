@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const APP_NAME = "timo";
+const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME ?? "timo";
 const THEME_COLOR = "#ffffff";
 
 export default function manifest(): MetadataRoute.Manifest {

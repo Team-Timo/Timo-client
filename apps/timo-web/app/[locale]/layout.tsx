@@ -92,7 +92,7 @@ export async function generateMetadata({
       images: ["/og.png"],
     },
     robots: {
-      index: true,
+      index: process.env.NEXT_PUBLIC_APP_ENV === "production",
       follow: true,
     },
     formatDetection: {
