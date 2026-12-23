@@ -7,7 +7,22 @@ const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
 if (!apiBaseUrl)
   throw new Error("NEXT_PUBLIC_API_BASE_URL이 설정되지 않았습니다.");
 
+const swaggerUsername = process.env.SWAGGER_USERNAME;
+const swaggerPassword = process.env.SWAGGER_PASSWORD;
+if (!swaggerUsername || !swaggerPassword)
+  throw new Error("SWAGGER_USERNAME/SWAGGER_PASSWORD가 설정되지 않았습니다.");
+
 const TIMO_API_SPEC_URL = `${apiBaseUrl}/v3/api-docs`;
+const SWAGGER_AUTH_HEADERS = [
+  {
+    domains: [new URL(apiBaseUrl).hostname],
+    headers: {
+      Authorization: `Basic ${Buffer.from(
+        `${swaggerUsername}:${swaggerPassword}`,
+      ).toString("base64")}`,
+    },
+  },
+];
 
 export default defineConfig({
   timo: {
@@ -18,6 +33,9 @@ export default defineConfig({
       // TODO: 위 orval 이슈가 upstream에서 해결되면 unsafeDisableValidation을 제거하고
       // 스펙 검증을 다시 활성화한다.
       unsafeDisableValidation: true,
+      parserOptions: {
+        headers: SWAGGER_AUTH_HEADERS,
+      },
     },
     output: {
       mode: "tags-split",
@@ -44,6 +62,9 @@ export default defineConfig({
       // TODO: 위 orval 이슈가 upstream에서 해결되면 unsafeDisableValidation을 제거하고
       // 스펙 검증을 다시 활성화한다.
       unsafeDisableValidation: true,
+      parserOptions: {
+        headers: SWAGGER_AUTH_HEADERS,
+      },
     },
     output: {
       mode: "tags-split",
