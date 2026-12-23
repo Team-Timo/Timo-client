@@ -48,7 +48,7 @@ export async function generateMetadata({
   }
 
   const t = await getTranslations({ locale, namespace: "Metadata" });
-  const title = t("title");
+  const title = process.env.NEXT_PUBLIC_APP_NAME ?? t("title");
   const description = t("description");
 
   return {
