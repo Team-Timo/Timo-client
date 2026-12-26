@@ -12,6 +12,9 @@ const swaggerPassword = process.env.SWAGGER_PASSWORD;
 if (!swaggerUsername || !swaggerPassword)
   throw new Error("SWAGGER_USERNAME/SWAGGER_PASSWORD가 설정되지 않았습니다.");
 
+if (new URL(apiBaseUrl).protocol !== "https:")
+  throw new Error("NEXT_PUBLIC_API_BASE_URL은 https여야 합니다.");
+
 const TIMO_API_SPEC_URL = `${apiBaseUrl}/v3/api-docs`;
 const SWAGGER_AUTH_HEADERS = [
   {
