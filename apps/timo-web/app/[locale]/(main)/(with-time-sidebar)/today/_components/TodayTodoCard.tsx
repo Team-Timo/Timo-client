@@ -10,6 +10,8 @@ import {
   PlayDisabledIcon,
   RepeatDisableIcon,
   RepeatOnIcon,
+  TrashDisableIcon,
+  TrashOnIcon,
 } from "@repo/timo-design-system/icons";
 import {
   Checkbox,
@@ -246,6 +248,13 @@ export const TodayTodoCard = ({
               <RepeatDisableIcon className={TOOLBAR_ICON_CLASS_NAME} />
             ) : (
               <RepeatOnIcon className={TOOLBAR_ICON_CLASS_NAME} />
+            )}
+          </span>
+          <span className="shrink-0">
+            {isDimmed ? (
+              <TrashDisableIcon className={TOOLBAR_ICON_CLASS_NAME} />
+            ) : (
+              <TrashOnIcon className={TOOLBAR_ICON_CLASS_NAME} />
             )}
           </span>
         </div>
