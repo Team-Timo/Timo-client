@@ -15,7 +15,7 @@ if (!swaggerUsername || !swaggerPassword)
 const TIMO_API_SPEC_URL = `${apiBaseUrl}/v3/api-docs`;
 const SWAGGER_AUTH_HEADERS = [
   {
-    domains: [new URL(apiBaseUrl).hostname],
+    domains: [new URL(apiBaseUrl).host],
     headers: {
       Authorization: `Basic ${Buffer.from(
         `${swaggerUsername}:${swaggerPassword}`,
