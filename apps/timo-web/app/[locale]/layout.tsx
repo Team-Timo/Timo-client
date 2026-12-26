@@ -6,7 +6,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import type { Metadata, Viewport } from "next";
 
-import { SITE_URL } from "@/constants/site";
+import { APP_NAME, SITE_URL } from "@/constants/site";
 import { routing } from "@/i18n/routing";
 import { AuthProvider } from "@/providers/auth/AuthProvider";
 import { LanguageSyncProvider } from "@/providers/locale/LanguageSyncProvider";
@@ -48,14 +48,13 @@ export async function generateMetadata({
   }
 
   const t = await getTranslations({ locale, namespace: "Metadata" });
-  const title = t("title");
   const description = t("description");
 
   return {
     metadataBase: new URL(SITE_URL),
     title: {
-      default: title,
-      template: `%s | ${title}`,
+      default: APP_NAME,
+      template: `%s | ${APP_NAME}`,
     },
     description,
     icons: {
@@ -64,13 +63,13 @@ export async function generateMetadata({
     },
     appleWebApp: {
       capable: true,
-      title,
+      title: APP_NAME,
       statusBarStyle: "default",
     },
     openGraph: {
       type: "website",
-      siteName: title,
-      title,
+      siteName: APP_NAME,
+      title: APP_NAME,
       description,
       locale: OG_LOCALE[locale],
       alternateLocale: routing.locales
@@ -81,18 +80,18 @@ export async function generateMetadata({
           url: "/og.png",
           width: 4800,
           height: 2520,
-          alt: title,
+          alt: APP_NAME,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: APP_NAME,
       description,
       images: ["/og.png"],
     },
     robots: {
-      index: true,
+      index: process.env.NEXT_PUBLIC_APP_ENV === "production",
       follow: true,
     },
     formatDetection: {
