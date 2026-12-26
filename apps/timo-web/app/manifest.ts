@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
-const APP_NAME = "timo";
+import { APP_NAME } from "@/constants/site";
+
 const THEME_COLOR = "#ffffff";
 
 export default function manifest(): MetadataRoute.Manifest {
