@@ -4,9 +4,7 @@ import { useEffect, useState } from "react";
 
 import type { HomeViewDay } from "@/app/[locale]/(main)/(with-time-sidebar)/home/_types/home-view-type";
 import type { Todo } from "@/app/[locale]/(main)/(with-time-sidebar)/home/_types/todo-type";
-import type { ErrorDto } from "@/generated/models";
 import type { ApiError } from "@/http/api-error";
-import type { ErrorType } from "@/http/custom-instance";
 
 import { reorderTodos } from "@/app/[locale]/(main)/(with-time-sidebar)/home/_utils/todo-order";
 import {
@@ -29,7 +27,7 @@ export interface UseHomeTodosByDateOptions {
   onNeedSwitchConfirm: (dateKey: string, todoId: number) => void;
   onStopFeedback: (feedbackText: string | undefined) => void;
   onPlayError: () => void;
-  onUpdateError: (message: string | undefined) => void;
+  onUpdateError: () => void;
 }
 
 export const useHomeTodosByDate = (
@@ -124,9 +122,9 @@ export const useHomeTodosByDate = (
     changeTodoStatus(
       { todoId, data: { isCompleted: completed, date: dateKey } },
       {
-        onError: (error: ErrorType<ErrorDto>) => {
+        onError: () => {
           setTodosByDate((prev) => ({ ...prev, [dateKey]: previous }));
-          onUpdateError(error.response?.data.message);
+          onUpdateError();
         },
       },
     );
@@ -250,9 +248,9 @@ export const useHomeTodosByDate = (
           invalidateTodoDetail(todoId, dateKey);
           invalidateStatistics();
         },
-        onError: (error: ErrorType<ErrorDto>) => {
+        onError: () => {
           setTodosByDate((prev) => ({ ...prev, [dateKey]: previous }));
-          onUpdateError(error.response?.data.message);
+          onUpdateError();
         },
       },
     );
@@ -284,9 +282,9 @@ export const useHomeTodosByDate = (
       { todoId: movedTodo.todoId, data: { newIndex: toIndex, date: dateKey } },
       {
         onSuccess: invalidateHomeAndFocus,
-        onError: (error: ErrorType<ErrorDto>) => {
+        onError: () => {
           setTodosByDate((prev) => ({ ...prev, [dateKey]: previous }));
-          onUpdateError(error.response?.data.message);
+          onUpdateError();
         },
       },
     );
