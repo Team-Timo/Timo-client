@@ -9,7 +9,9 @@ import type { Control } from "react-hook-form";
 import {
   addSubtaskInputOnEnter,
   removeSubtaskInputOnBackspace,
+  splitSubtaskInputOnOverflow,
 } from "@/utils/todo/subtask-input-list";
+import { SUBTASK_MAX_LENGTH } from "@/utils/todo/text-length";
 
 const MAX_SUBTASK_COUNT = 10;
 
@@ -65,11 +67,18 @@ export const useSubtaskField = ({ control }: UseSubtaskFieldParams) => {
 
   const handleInputChange = (index: number, value: string) => {
     setSubtaskInputs((prev) => {
-      const next = prev.map((entry, i) =>
-        i === index ? { ...entry, value } : entry,
+      const { entries, focusIndex } = splitSubtaskInputOnOverflow(
+        prev,
+        index,
+        value,
+        SUBTASK_MAX_LENGTH,
+        createEntry,
+        MAX_SUBTASK_COUNT,
       );
-      syncFormValue(next);
-      return next;
+
+      if (focusIndex !== null) pendingFocusIndex.current = focusIndex;
+      syncFormValue(entries);
+      return entries;
     });
   };
 
