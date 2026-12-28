@@ -1,9 +1,5 @@
 import { cn } from "../../../lib";
-import {
-  IconGraphic,
-  TODO_ICON_LABEL,
-  TODO_ICON_OPTIONS,
-} from "../icon-graphic/IconGraphic";
+import { IconGraphic, TODO_ICON_OPTIONS } from "../icon-graphic/IconGraphic";
 
 import type { TodoIconValue } from "../icon-graphic/IconGraphic";
 
@@ -11,12 +7,16 @@ export type { TodoIconValue };
 
 export interface IconSelectorProps {
   selected?: TodoIconValue | null;
+  iconLabels: Record<TodoIconValue, string>;
+  removeLabel: string;
   onSelect: (icon: TodoIconValue) => void;
   onRemove: () => void;
 }
 
 export const IconSelector = ({
   selected,
+  iconLabels,
+  removeLabel,
   onSelect,
   onRemove,
 }: IconSelectorProps) => {
@@ -30,7 +30,7 @@ export const IconSelector = ({
             key={icon}
             type="button"
             aria-pressed={isSelected}
-            aria-label={TODO_ICON_LABEL[icon]}
+            aria-label={iconLabels[icon]}
             onClick={() => onSelect(icon)}
             className={cn(
               "rounded-4 flex size-6 shrink-0 items-center justify-center transition-colors duration-200 ease-in-out",
@@ -48,7 +48,7 @@ export const IconSelector = ({
         className="bg-timo-gray-300 rounded-4 flex shrink-0 items-center justify-center p-1"
       >
         <span className="typo-caption-r-10 text-timo-gray-800 whitespace-nowrap">
-          아이콘 제거
+          {removeLabel}
         </span>
       </button>
     </div>

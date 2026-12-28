@@ -41,17 +41,6 @@ const ICON_GRAPHIC: Record<
   ICON_8: TodoIconStudyIcon,
 };
 
-export const TODO_ICON_LABEL: Record<TodoIconValue, string> = {
-  ICON_1: "일상",
-  ICON_2: "기본",
-  ICON_3: "기타",
-  ICON_4: "관계",
-  ICON_5: "휴식",
-  ICON_6: "할일",
-  ICON_7: "업무",
-  ICON_8: "학습",
-};
-
 export interface IconGraphicProps {
   icon: TodoIconValue;
   className?: string;

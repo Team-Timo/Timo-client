@@ -136,6 +136,17 @@ export const CreateTodoModalContent = ({
               icon={iconField.icon}
               isIconPanelOpen={iconField.isIconPanelOpen}
               addIconLabel={t("createModal.addIcon")}
+              removeIconLabel={t("createModal.removeIcon")}
+              iconLabels={{
+                ICON_1: t("createModal.iconLabelDaily"),
+                ICON_2: t("createModal.iconLabelDefault"),
+                ICON_3: t("createModal.iconLabelEtc"),
+                ICON_4: t("createModal.iconLabelRelationship"),
+                ICON_5: t("createModal.iconLabelRest"),
+                ICON_6: t("createModal.iconLabelTask"),
+                ICON_7: t("createModal.iconLabelWork"),
+                ICON_8: t("createModal.iconLabelStudy"),
+              }}
               onOpenPanel={iconField.openIconPanel}
               onTogglePanel={iconField.toggleIconPanel}
               onSelectIcon={iconField.selectIcon}
