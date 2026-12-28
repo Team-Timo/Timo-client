@@ -179,6 +179,7 @@ export const CreateTodoModalContent = ({
             selectedTime={timeField.selectedTime}
             onSelectTime={timeField.handleSelectTime}
             onTimeOpen={timeField.handleTimeSelectorOpen}
+            aiRecommendedLabel={t("createModal.aiRecommended")}
             priority={priorityField.value ?? undefined}
             priorityLabels={{
               VERY_HIGH: tCommon("priority.VERY_HIGH"),
@@ -198,6 +199,7 @@ export const CreateTodoModalContent = ({
             hasMemo={(memoField.value ?? "").trim().length > 0}
             isRepeatActive={repeatField.isRepeatEffective}
             repeat={{
+              frequencyHeading: t("createModal.repeatFrequencyHeading"),
               detailHeading: t("createModal.repeatDetailHeading"),
               options: [
                 { frequency: "DAILY", label: t("createModal.repeatDaily") },

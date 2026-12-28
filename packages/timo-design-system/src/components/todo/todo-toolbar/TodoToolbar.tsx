@@ -44,6 +44,7 @@ export interface TodoToolbarProps {
   selectedTime?: TimeSelection;
   onSelectTime?: (value: TimeSelection) => void;
   onTimeOpen?: () => void;
+  aiRecommendedLabel: string;
 
   priority?: PriorityLevel;
   priorityLabels?: Record<PriorityLevel, string>;
@@ -77,6 +78,7 @@ export const TodoToolbar = ({
   selectedTime,
   onSelectTime,
   onTimeOpen,
+  aiRecommendedLabel,
   priority,
   priorityLabels,
   onSelectPriority,
@@ -151,6 +153,7 @@ export const TodoToolbar = ({
         selected={selectedTime}
         onSelect={onSelectTime}
         onOpen={onTimeOpen}
+        aiLabel={aiRecommendedLabel}
       />
 
       <PrioritySelector

@@ -229,6 +229,7 @@ export const DetailTodoModalContent = ({
                   onTimeChange={patchHandlers.handleTimeChange}
                   selectedTime={patchHandlers.selectedTime}
                   onSelectTime={patchHandlers.handleSelectTime}
+                  aiRecommendedLabel={tCreateModal("aiRecommended")}
                   priority={detailTodoForm.priority}
                   priorityLabels={{
                     VERY_HIGH: tCommon("priority.VERY_HIGH"),
