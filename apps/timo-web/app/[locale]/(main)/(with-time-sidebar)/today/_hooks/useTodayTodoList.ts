@@ -24,7 +24,7 @@ export interface UseTodayTodoListOptions {
   onNeedStopConfirm: (todoId: number) => void;
   onNeedSwitchConfirm: (todoId: number) => void;
   onStopFeedback: (feedbackText: string | undefined) => void;
-  onPlayError: (message: string | undefined) => void;
+  onPlayError: () => void;
   onUpdateError: (message: string | undefined) => void;
 }
 
@@ -184,8 +184,8 @@ export const useTodayTodoList = (
           openTimerPanel();
           invalidateTimerProgress({ includeFocus: true, todoId });
         },
-        onError: (error: ErrorType<ErrorDto>) => {
-          onPlayError(error.response?.data.message);
+        onError: () => {
+          onPlayError();
         },
       },
     );

@@ -28,7 +28,7 @@ export interface UseHomeTodosByDateOptions {
   onNeedStopConfirm: (dateKey: string, todoId: number) => void;
   onNeedSwitchConfirm: (dateKey: string, todoId: number) => void;
   onStopFeedback: (feedbackText: string | undefined) => void;
-  onPlayError: (message: string | undefined) => void;
+  onPlayError: () => void;
   onUpdateError: (message: string | undefined) => void;
 }
 
@@ -195,8 +195,8 @@ export const useHomeTodosByDate = (
           openTimerPanel();
           invalidateTimerProgress({ includeFocus: true, todoId });
         },
-        onError: (error: ApiError) => {
-          onPlayError(error.message);
+        onError: () => {
+          onPlayError();
         },
       },
     );

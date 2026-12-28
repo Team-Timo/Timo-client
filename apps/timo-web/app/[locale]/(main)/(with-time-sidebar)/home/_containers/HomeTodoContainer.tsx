@@ -82,8 +82,7 @@ export const HomeTodoContainer = () => {
     onNeedSwitchConfirm: (dateKey, todoId) =>
       setPendingSwitchTodo({ token: Date.now(), dateKey, todoId }),
     onStopFeedback: setFeedbackText,
-    onPlayError: (message) =>
-      setPlayErrorMessage(message ?? tToast("timerStartFailed")),
+    onPlayError: () => setPlayErrorMessage(tToast("timerStartFailed")),
     onUpdateError: (message) =>
       setPlayErrorMessage(message ?? tToast("todoUpdateFailed")),
   });
