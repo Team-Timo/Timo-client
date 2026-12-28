@@ -80,10 +80,8 @@ export const TodayTodoListContainer = () => {
     onNeedSwitchConfirm: (todoId) =>
       setPendingSwitchTodo({ token: Date.now(), todoId }),
     onStopFeedback: setFeedbackText,
-    onPlayError: (message) =>
-      setPlayErrorMessage(message ?? tToast("timerStartFailed")),
-    onUpdateError: (message) =>
-      setPlayErrorMessage(message ?? tToast("todoUpdateFailed")),
+    onPlayError: () => setPlayErrorMessage(tToast("timerStartFailed")),
+    onUpdateError: () => setPlayErrorMessage(tToast("todoUpdateFailed")),
   });
 
   const handleConfirmPendingComplete = () => {

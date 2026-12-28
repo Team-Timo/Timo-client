@@ -11,6 +11,8 @@ export interface TodoIconFieldProps {
   icon: TodoIconValue | null;
   isIconPanelOpen: boolean;
   addIconLabel: string;
+  removeIconLabel: string;
+  iconLabels: Record<TodoIconValue, string>;
   onOpenPanel: () => void;
   onTogglePanel: () => void;
   onSelectIcon: (icon: TodoIconValue) => void;
@@ -21,6 +23,8 @@ export const TodoIconField = ({
   icon,
   isIconPanelOpen,
   addIconLabel,
+  removeIconLabel,
+  iconLabels,
   onOpenPanel,
   onTogglePanel,
   onSelectIcon,
@@ -87,6 +91,8 @@ export const TodoIconField = ({
         >
           <IconSelector
             selected={icon}
+            iconLabels={iconLabels}
+            removeLabel={removeIconLabel}
             onSelect={onSelectIcon}
             onRemove={onRemoveIcon}
           />

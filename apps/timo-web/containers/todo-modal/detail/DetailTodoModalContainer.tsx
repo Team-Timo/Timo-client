@@ -5,10 +5,9 @@ import { useTranslations } from "next-intl";
 import { overlay } from "overlay-kit";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import type { ErrorDto, TodoUpdateRequest } from "@/generated/models";
+import type { TodoUpdateRequest } from "@/generated/models";
 import type { UpdateTodoMemoSubmitHandlers } from "@/hooks/todo-modal/detail/use-update-todo-memo-submit";
 import type { UpdateTodoSubmitHandlers } from "@/hooks/todo-modal/detail/use-update-todo-submit";
-import type { ErrorType } from "@/http/custom-instance";
 import type { ReactNode } from "react";
 
 import { AnimatedToast } from "@/components/toast/AnimatedToast";
@@ -37,7 +36,7 @@ interface DetailTodoModalQueryProps extends Omit<
   isOpen: boolean;
   onClose: () => void;
   onExited: () => void;
-  onActionError: (error: ErrorType<ErrorDto>) => void;
+  onActionError: () => void;
 }
 
 const DetailTodoModalQuery = ({
@@ -72,7 +71,7 @@ const DetailTodoModalQuery = ({
 
   useEffect(() => {
     if (isError && error) {
-      onActionError(error);
+      onActionError();
     }
   }, [error, isError, onActionError]);
 
@@ -112,7 +111,7 @@ const DetailTodoModalQuery = ({
         },
         onError: (error) => {
           handlers.onError?.(error);
-          onActionError(error);
+          onActionError();
         },
       },
     );
@@ -128,7 +127,7 @@ const DetailTodoModalQuery = ({
         onSuccess: handlers.onSuccess,
         onError: (error) => {
           handlers.onError?.(error);
-          onActionError(error);
+          onActionError();
         },
       },
     );
@@ -145,7 +144,7 @@ const DetailTodoModalQuery = ({
         onSuccess: handlers.onSuccess,
         onError: (error) => {
           handlers.onError?.(error);
-          onActionError(error);
+          onActionError();
         },
       },
     );
@@ -193,15 +192,10 @@ export const DetailTodoModalContainer = ({
   const onTogglePlayRef = useRef(onTogglePlay);
   onTogglePlayRef.current = onTogglePlay;
 
-  const showActionErrorToast = useCallback(
-    (error: ErrorType<ErrorDto>) => {
-      setActionErrorMessage(
-        error.response?.data.message ?? tToast("focusActionFailed"),
-      );
-      setIsActionErrorToastOpen(true);
-    },
-    [tToast],
-  );
+  const showActionErrorToast = useCallback(() => {
+    setActionErrorMessage(tToast("focusActionFailed"));
+    setIsActionErrorToastOpen(true);
+  }, [tToast]);
 
   const openDetailTodoModal = () => {
     overlay.open(({ isOpen, close, unmount }) => (

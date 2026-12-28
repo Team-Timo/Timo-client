@@ -22,6 +22,9 @@ const meta = {
       options: ["ai", 15, 30, 45, 60, 90],
     },
   },
+  args: {
+    aiLabel: "AI 추천",
+  },
 } satisfies Meta<typeof TimeSelector>;
 
 export default meta;

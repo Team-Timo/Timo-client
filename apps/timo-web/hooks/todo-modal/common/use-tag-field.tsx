@@ -51,7 +51,7 @@ export const useTagField = <TFieldValues extends FieldValues>({
   const { mutate: createTag } = useCreateTagMutation();
 
   const tagOptions = (tagsQuery.data?.tags ?? []).map((tag) => {
-    const defaultLabelKey = getDefaultTagLabelKey(tag.tagId);
+    const defaultLabelKey = getDefaultTagLabelKey(tag);
 
     return {
       id: tag.tagId,
@@ -63,7 +63,7 @@ export const useTagField = <TFieldValues extends FieldValues>({
     (option) => option.id === field.value,
   );
   const customTagCount = (tagsQuery.data?.tags ?? []).filter(
-    (tag) => !isDefaultTagId(tag.tagId),
+    (tag) => !isDefaultTagId(tag),
   ).length;
 
   const handleSelectTag = (label: string) => {

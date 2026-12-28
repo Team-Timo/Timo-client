@@ -5,6 +5,17 @@ import { IconSelector } from "./IconSelector";
 import type { IconSelectorProps, TodoIconValue } from "./IconSelector";
 import type { Meta, StoryObj } from "@storybook/react";
 
+const ICON_LABELS: Record<TodoIconValue, string> = {
+  ICON_1: "Daily",
+  ICON_2: "Default",
+  ICON_3: "Etc",
+  ICON_4: "Relationship",
+  ICON_5: "Rest",
+  ICON_6: "Task",
+  ICON_7: "Work",
+  ICON_8: "Study",
+};
+
 const InteractiveDemo = (args: IconSelectorProps) => {
   const [selected, setSelected] = useState<TodoIconValue | null>(
     args.selected ?? null,
@@ -13,6 +24,8 @@ const InteractiveDemo = (args: IconSelectorProps) => {
   return (
     <IconSelector
       selected={selected}
+      iconLabels={ICON_LABELS}
+      removeLabel="Remove icon"
       onSelect={setSelected}
       onRemove={() => setSelected(null)}
     />
@@ -55,6 +68,8 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   args: {
     selected: null,
+    iconLabels: ICON_LABELS,
+    removeLabel: "Remove icon",
     onSelect: () => {},
     onRemove: () => {},
   },
@@ -63,6 +78,8 @@ export const Default: Story = {
 export const 선택됨: Story = {
   args: {
     selected: "ICON_1",
+    iconLabels: ICON_LABELS,
+    removeLabel: "Remove icon",
     onSelect: () => {},
     onRemove: () => {},
   },
@@ -71,6 +88,8 @@ export const 선택됨: Story = {
 export const Interactive: Story = {
   args: {
     selected: null,
+    iconLabels: ICON_LABELS,
+    removeLabel: "Remove icon",
     onSelect: () => {},
     onRemove: () => {},
   },

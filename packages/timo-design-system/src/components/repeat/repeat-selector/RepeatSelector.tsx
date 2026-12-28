@@ -41,7 +41,7 @@ const DETAIL_ALIGN: Record<RepeatFrequency, string> = {
 
 export interface RepeatSelectorProps {
   trigger: ReactNode | ((isOpen: boolean) => ReactNode);
-  frequencyHeading?: string;
+  frequencyHeading: string;
   detailHeading: string;
   options: RepeatOption[];
   isActive?: boolean;
@@ -156,7 +156,7 @@ const isSameWeekdaySelection = (a: string[], b: string[]) => {
 
 export const RepeatSelector = ({
   trigger,
-  frequencyHeading = "반복 일정",
+  frequencyHeading,
   detailHeading,
   options,
   isActive = true,

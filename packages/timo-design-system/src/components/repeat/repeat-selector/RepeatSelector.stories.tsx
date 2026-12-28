@@ -48,6 +48,7 @@ const meta = {
   },
   args: {
     trigger: TRIGGER,
+    frequencyHeading: "반복 일정",
     detailHeading: "세부 설정",
     options: [...KOREAN_OPTIONS],
     weekly: {

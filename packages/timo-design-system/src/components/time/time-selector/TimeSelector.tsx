@@ -21,6 +21,7 @@ export interface TimeSelectorProps {
   selected?: TimeSelection;
   onSelect?: (value: TimeSelection) => void;
   onOpen?: () => void;
+  aiLabel: string;
 }
 
 const TIME_SEGMENT_DIGIT_LIMIT = 2;
@@ -47,6 +48,7 @@ export const TimeSelector = ({
   selected,
   onSelect,
   onOpen,
+  aiLabel,
 }: TimeSelectorProps) => {
   const [draftTime, setDraftTime] = useState(time);
   const [draftSelected, setDraftSelected] = useState(selected);
@@ -134,7 +136,7 @@ export const TimeSelector = ({
                 isAiSelected ? "text-white" : "text-timo-black",
               )}
             >
-              AI 추천
+              {aiLabel}
             </span>
           </button>
 

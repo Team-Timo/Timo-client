@@ -14,7 +14,7 @@ export interface TimerSwitchTodo {
 
 export interface TimerSwitchHandlers {
   onPreviousCompleted?: (previous: TimerSwitchTodo) => void;
-  onError?: (message: string | undefined) => void;
+  onError?: () => void;
 }
 
 /**
@@ -55,7 +55,7 @@ export const useTimerSwitch = () => {
         onSuccess: () => {
           onPreviousCompleted?.(previous);
         },
-        onError: (error) => onError?.(error.message),
+        onError: () => onError?.(),
       },
     );
   };

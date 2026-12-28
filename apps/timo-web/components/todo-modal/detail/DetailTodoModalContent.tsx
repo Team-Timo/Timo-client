@@ -178,6 +178,17 @@ export const DetailTodoModalContent = ({
                 icon={iconField.icon}
                 isIconPanelOpen={iconField.isIconPanelOpen}
                 addIconLabel={tCreateModal("addIcon")}
+                removeIconLabel={tCreateModal("removeIcon")}
+                iconLabels={{
+                  ICON_1: tCreateModal("iconLabelDaily"),
+                  ICON_2: tCreateModal("iconLabelDefault"),
+                  ICON_3: tCreateModal("iconLabelEtc"),
+                  ICON_4: tCreateModal("iconLabelRelationship"),
+                  ICON_5: tCreateModal("iconLabelRest"),
+                  ICON_6: tCreateModal("iconLabelTask"),
+                  ICON_7: tCreateModal("iconLabelWork"),
+                  ICON_8: tCreateModal("iconLabelStudy"),
+                }}
                 onOpenPanel={iconField.handleOpenIconPanel}
                 onTogglePanel={iconField.handleToggleIconPanel}
                 onSelectIcon={iconField.handleSelectIcon}
@@ -229,6 +240,7 @@ export const DetailTodoModalContent = ({
                   onTimeChange={patchHandlers.handleTimeChange}
                   selectedTime={patchHandlers.selectedTime}
                   onSelectTime={patchHandlers.handleSelectTime}
+                  aiRecommendedLabel={tCreateModal("aiRecommended")}
                   priority={detailTodoForm.priority}
                   priorityLabels={{
                     VERY_HIGH: tCommon("priority.VERY_HIGH"),

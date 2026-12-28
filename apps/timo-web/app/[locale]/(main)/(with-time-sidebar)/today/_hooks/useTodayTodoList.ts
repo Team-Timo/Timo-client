@@ -3,8 +3,6 @@
 import { useEffect, useState } from "react";
 
 import type { TodayTodo } from "@/app/[locale]/(main)/(with-time-sidebar)/today/_types/today-type";
-import type { ErrorDto } from "@/generated/models";
-import type { ErrorType } from "@/http/custom-instance";
 
 import {
   useChangeStatus,
@@ -24,8 +22,8 @@ export interface UseTodayTodoListOptions {
   onNeedStopConfirm: (todoId: number) => void;
   onNeedSwitchConfirm: (todoId: number) => void;
   onStopFeedback: (feedbackText: string | undefined) => void;
-  onPlayError: (message: string | undefined) => void;
-  onUpdateError: (message: string | undefined) => void;
+  onPlayError: () => void;
+  onUpdateError: () => void;
 }
 
 export const useTodayTodoList = (
@@ -110,9 +108,9 @@ export const useTodayTodoList = (
     changeTodoStatus(
       { todoId, data: { isCompleted: completed, date: dateKey } },
       {
-        onError: (error: ErrorType<ErrorDto>) => {
+        onError: () => {
           setTodos(previous);
-          onUpdateError(error.response?.data.message);
+          onUpdateError();
         },
       },
     );
@@ -184,8 +182,8 @@ export const useTodayTodoList = (
           openTimerPanel();
           invalidateTimerProgress({ includeFocus: true, todoId });
         },
-        onError: (error: ErrorType<ErrorDto>) => {
-          onPlayError(error.response?.data.message);
+        onError: () => {
+          onPlayError();
         },
       },
     );
@@ -254,9 +252,9 @@ export const useTodayTodoList = (
           invalidateTodoDetail(todoId, dateKey);
           invalidateFocusTodo();
         },
-        onError: (error: ErrorType<ErrorDto>) => {
+        onError: () => {
           setTodos(previous);
-          onUpdateError(error.response?.data.message);
+          onUpdateError();
         },
       },
     );

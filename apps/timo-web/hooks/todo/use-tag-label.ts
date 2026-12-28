@@ -17,7 +17,7 @@ export const useTagLabel = () => {
   const tCommon = useTranslations("Common");
 
   return (tag: TagLabelSource) => {
-    const labelKey = getDefaultTagLabelKey(tag.tagId);
+    const labelKey = getDefaultTagLabelKey(tag);
 
     return labelKey ? tCommon(`tag.${labelKey}`) : tag.name;
   };
