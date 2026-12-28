@@ -71,8 +71,8 @@ export const useSettingsProfile = () => {
   const { mutate: logoutMutate, isPending: isLoggingOut } = useLogoutMutation();
 
   const tagItems = (tagsQuery.data?.tags ?? []).map((tag) => {
-    const isDefault = isDefaultTagId(tag.tagId);
-    const labelKey = isDefault ? getDefaultTagLabelKey(tag.tagId) : undefined;
+    const isDefault = isDefaultTagId(tag);
+    const labelKey = isDefault ? getDefaultTagLabelKey(tag) : undefined;
 
     return {
       id: tag.tagId,
