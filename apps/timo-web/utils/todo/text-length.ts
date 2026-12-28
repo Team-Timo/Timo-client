@@ -8,6 +8,9 @@ const DEFAULT_CHAR_WEIGHT = 1;
  */
 export const TITLE_MAX_WEIGHTED_LENGTH = 30;
 
+/** 하위 투두명 입력 제한. 언어 상관없이 글자 수 그대로 센다. */
+export const SUBTASK_MAX_LENGTH = 20;
+
 const HANGUL_RANGES: Array<[number, number]> = [
   [0x1100, 0x11ff], // Hangul Jamo
   [0x3130, 0x318f], // Hangul Compatibility Jamo

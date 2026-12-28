@@ -119,7 +119,10 @@ export const Calendar = ({
         {WEEKDAYS.map((weekday, index) => (
           <div
             key={`${weekday}-${index}`}
-            className="typo-headline-b-16 text-timo-gray-900 flex items-center justify-center"
+            className={cn(
+              "typo-headline-b-16 flex items-center justify-center",
+              index === 0 ? "text-timo-red" : "text-timo-gray-900",
+            )}
           >
             {weekday}
           </div>

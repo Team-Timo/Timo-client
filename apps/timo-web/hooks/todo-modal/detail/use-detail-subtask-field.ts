@@ -8,11 +8,13 @@ import { syncDetailSubtaskInputs } from "@/utils/todo/detail-subtask-inputs";
 import {
   addSubtaskInputOnEnter,
   removeSubtaskInputOnBackspace,
+  splitSubtaskInputOnOverflow,
 } from "@/utils/todo/subtask-input-list";
 import {
   reorderSubtasks,
   restoreMovedSubtask,
 } from "@/utils/todo/subtask-order";
+import { SUBTASK_MAX_LENGTH } from "@/utils/todo/text-length";
 
 const MAX_DETAIL_SUBTASK_COUNT = 10;
 
@@ -90,11 +92,22 @@ export const useDetailSubtaskField = ({
   };
 
   const handleInputChange = (id: number, value: string) => {
-    setSubtaskInputs((prev) =>
-      prev.map((subtask) =>
-        subtask.id === id ? { ...subtask, value } : subtask,
-      ),
-    );
+    setSubtaskInputs((prev) => {
+      const index = prev.findIndex((subtask) => subtask.id === id);
+      if (index === -1) return prev;
+
+      const { entries, focusIndex } = splitSubtaskInputOnOverflow(
+        prev,
+        index,
+        value,
+        SUBTASK_MAX_LENGTH,
+        createInput,
+        MAX_DETAIL_SUBTASK_COUNT,
+      );
+
+      if (focusIndex !== null) pendingFocusIndex.current = focusIndex;
+      return entries;
+    });
   };
 
   const handleCompletedChange = (id: number, completed: boolean) => {
